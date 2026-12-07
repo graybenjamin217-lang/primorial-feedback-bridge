@@ -32,20 +32,30 @@ primorial-feedback-bridge/
 | `fredholm.py` | Sec. V (Thm 5.1) | Doubly-exponential Schatten acceleration $2^{n+1}$, defect convergence, finite-rank commutator compression |
 | `synthesis_obstructions.py` | Sec. VI (Prop 6.1, Cor 6.2) | Closed-form $`\exp(\alpha \tilde{C}_p)`$, 4th-order BCH entry, $`V_{\chi_0}`$ rigidity, 1D gauge equivalence & Wilson loop (Table 4) |
 
+## Publication Figure Suite (`figures/`)
+
+| Figure | File Stem | Paper Section | Contents |
+| --- | --- | --- | --- |
+| **Fig. 1** | `fig1_fiber_bandpass_gating` | Sec. III (Table 2) | $f_{\mathrm{odd}}^{\circ n}$ bandpass convergence & $V_{\chi_0}$ basin partition ($k=1\text{--}11$) |
+| **Fig. 2** | `fig2_super_gaussian_lift` | Sec. IV.A (Thm. 4.1) | UV decay comparison ($R_\tau$ vs. heat kernel vs. lift) & $O(\tau^2\lambda^4)$ infrared flatness |
+| **Fig. 3** | `fig3_spectral_counting` | Sec. IV.B (Table 3) | Trace-norm $\mathcal{S}_1$ convergence & normalized spectral counts ($k=2, 3, 4$) |
+| **Fig. 4** | `fig4_fredholm_compression` | Sec. V (Thm. 5.1) | Doubly-exponential Schatten slopes ($-2,-4,-8$), $k=3$ defect convergence, & commutator rank inset |
+| **Fig. 5** | `fig5_bch_rigidity_confining_boundary` | Sec. VI (Table 4) | $O(\alpha^5)$ BCH scaling, $V_{\chi_0}$ bulk $\langle r \rangle$ inset, & confining potential $V(y)=y(1-e^{-y})$ |
+
 ## Quickstart
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
+pip install -e ".[dev,plots]"
 ```
 
 ## License
 
 This project uses dual licensing to distinguish between executable code and written research materials:
 
-- **Source Code & Verification Suite (this repository):** Licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (see the [`LICENSE`](./LICENSE) file for full terms). Permitted for noncommercial use, academic research, and personal study. For commercial licensing inquiries, contact Benjamin Edward Gray at `graybenjamin217@gmail.com`.
-- **Manuscript & Accompanying Documentation:** *The Primorial–Feedback Bridge* preprint and written documentation are © 2026 Benjamin Edward Gray and licensed under the [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/) license.
+- **Source Code & Verification Suite (this repository):** Licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/non-commercial/1.0.0) (see the [`LICENSE`](./LICENSE) file for full terms). Permitted for noncommercial use, academic research, and personal study. For commercial licensing inquiries, contact Benjamin Edward Gray at `graybenjamin217@gmail.com`.
+- **Manuscript & Accompanying Documentation:** *The Primorial–Feedback Bridge* preprint and written documentation are © 2026 Benjamin Edward Gray and licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license.
 
 ## Citation
 
