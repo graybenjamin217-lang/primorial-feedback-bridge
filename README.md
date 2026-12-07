@@ -54,7 +54,7 @@ pip install -e ".[dev,plots]"
 
 This project uses dual licensing to distinguish between executable code and written research materials:
 
-- **Source Code & Verification Suite (this repository):** Licensed under the [PolyForm Non-commercial License 1.0.0](https://polyformproject.org/licenses/non-commercial/1.0.0) (see the [`LICENSE`](./LICENSE) file for full terms). Permitted for noncommercial use, academic research, and personal study. For commercial licensing inquiries, contact Benjamin Edward Gray at `graybenjamin217@gmail.com`.
+- **Source Code & Verification Suite (this repository):** Licensed under the [PolyForm Non-commercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) (see the [`LICENSE`](./LICENSE) file for full terms). Permitted for noncommercial use, academic research, and personal study. For commercial licensing inquiries, contact Benjamin Edward Gray at `graybenjamin217@gmail.com`.
 - **Manuscript & Accompanying Documentation:** *The Primorial–Feedback Bridge* preprint and written documentation are © 2026 Benjamin Edward Gray and licensed under the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) license.
 
 ## Citation
