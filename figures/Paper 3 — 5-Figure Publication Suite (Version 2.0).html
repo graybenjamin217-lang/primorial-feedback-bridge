@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paper 3 — 5-Figure Publication Suite (Version 2.0)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .serif-caption {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    canvas.figure-canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+
+  <!-- Sticky Academic Header Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
+            Paper 3 — 5-Figure Publication Suite <span class="text-slate-500 font-medium">(Version 2.0)</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            The Primorial–Feedback Bridge: Super-Gaussian Resolvent Lifting, Spectral Counting, and Fredholm-Module Compression
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Live Compute Status Pill -->
+          <span id="compute-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+            <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+            Computing live spectra…
+          </span>
+
+          <!-- Download All Button -->
+          <button
+            id="btn-download-all"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-sm cursor-pointer disabled:opacity-50"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            Download All PNGs
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick-Jump Filter Tabs -->
+      <nav class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1" aria-label="Figure navigation">
+        <button data-tab="all" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white transition cursor-pointer whitespace-nowrap">All Figures</button>
+        <button data-tab="fig1" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap">Fig 1: Bandpass</button>
+        <button data-tab="fig2" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap">Fig 2: Super-Gaussian</button>
+        <button data-tab="fig3" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap">Fig 3: Counting</button>
+        <button data-tab="fig4" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap">Fig 4: Fredholm</button>
+        <button data-tab="fig5" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap">Fig 5: BCH &amp; Scope</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium shadow-lg border border-slate-700"></div>
+
+  <!-- Main Figure Cards Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+    <!-- Figure 1 Card -->
+    <section id="card-fig1" class="figure-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3.5 border-b border-slate-100 bg-slate-50/60">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Section III · Theorems 3.1–3.2 · Table 2</span>
+          <h2 class="text-base font-bold text-slate-900">Figure 1 — Symmetry-Preserving Fiber Bandpass Gating</h2>
+        </div>
+        <button data-download="fig1" data-filename="fig1_fiber_bandpass_gating.png" class="dl-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          Download PNG (300 DPI)
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 bg-white">
+        <canvas id="canvas-fig1" class="figure-canvas rounded-lg"></canvas>
+      </div>
+      <div class="px-5 py-4 bg-slate-50/70 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed serif-caption">
+        <strong class="text-slate-900">Figure 1 (Section III):</strong> <em>Symmetry-preserving fiber bandpass gating.</em>
+        <strong>(a)</strong> Iterates <em>f</em><sub>odd</sub><sup>∘<em>n</em></sup>(<em>x</em>) (<em>n</em> = 1, 2, 4, 8) showing contraction of the surviving bandpass windows (1/2, <em>x</em><sub>max</sub>) and (−<em>x</em><sub>max</sub>, −1/2) (<em>x</em><sub>max</sub> ≈ 2.8875) onto ±1, absorption of |<em>x</em>| &lt; 1/2, ejection of |<em>x</em>| &gt; <em>x</em><sub>max</sub>, and exact preservation of the prime-channel spectrum σ(C̃<sub><em>p</em></sub>) ⊆ {−1, 0, +1}.
+        <strong>(b)</strong> Exact active-spectrum basin partition on the 2<sup><em>k</em></sup>-dimensional principal-character block <em>V</em><sub>χ₀</sub> across stages <em>k</em> = 1–11 (Table 2), illustrating stabilization of the surviving band near 51–53% for <em>k</em> = 9–11 and the asymmetric positive-tail ejection jump Tr(<em>S</em><sub>11</sub>|<sub><em>V</em><sub>χ₀</sub></sub>) = −165 at <em>k</em> = 11.
+      </div>
+    </section>
+
+    <!-- Figure 2 Card -->
+    <section id="card-fig2" class="figure-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3.5 border-b border-slate-100 bg-slate-50/60">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Section IV.A · Theorem 4.1</span>
+          <h2 class="text-base font-bold text-slate-900">Figure 2 — Super-Gaussian Resolvent Lifting &amp; Infrared Flatness</h2>
+        </div>
+        <button data-download="fig2" data-filename="fig2_super_gaussian_lift.png" class="dl-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          Download PNG (300 DPI)
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 bg-white">
+        <canvas id="canvas-fig2" class="figure-canvas rounded-lg"></canvas>
+      </div>
+      <div class="px-5 py-4 bg-slate-50/70 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed serif-caption">
+        <strong class="text-slate-900">Figure 2 (Section IV.A):</strong> <em>Super-Gaussian resolvent lifting and infrared flatness (Theorem 4.1).</em>
+        <strong>(a)</strong> Ultraviolet decay of the raw positive resolvent <em>R</em><sub>τ</sub>(λ), the heat kernel exp(−τλ²), and the single-pass lift Ω̂<sub><em>G</em></sub>(<em>R</em><sub>τ</sub>(λ)) = (1 + τλ²)<sup>−τλ²</sup> at τ = 0.1, marking the exact crossover |λ| = √((<em>e</em> − 1)/τ) ≈ 4.145 beyond which the lifted resolvent decays strictly faster than the heat kernel.
+        <strong>(b)</strong> Log-log infrared deviation 1 − <em>g</em>(λ) near λ = 0, contrasting the quadratic <em>O</em>(τλ²) curvature of <em>R</em><sub>τ</sub> and <em>e</em><sup>−τλ²</sup> against the fourth-order <em>O</em>(τ²λ⁴) flatness of Ω̂<sub><em>G</em></sub>(<em>R</em><sub>τ</sub>).
+      </div>
+    </section>
+
+    <!-- Figure 3 Card -->
+    <section id="card-fig3" class="figure-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3.5 border-b border-slate-100 bg-slate-50/60">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Section IV.B · Theorem 4.2 · Table 3</span>
+          <h2 class="text-base font-bold text-slate-900">Figure 3 — Trace-Norm Spectral Counting Convergence</h2>
+        </div>
+        <button data-download="fig3" data-filename="fig3_spectral_counting.png" class="dl-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          Download PNG (300 DPI)
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 bg-white">
+        <canvas id="canvas-fig3" class="figure-canvas rounded-lg"></canvas>
+      </div>
+      <div class="px-5 py-4 bg-slate-50/70 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed serif-caption">
+        <strong class="text-slate-900">Figure 3 (Section IV.B):</strong> <em>Trace-norm spectral counting convergence (Theorem 4.2, Table 3).</em>
+        <strong>(a)</strong> Trace-norm error ‖Ω̂<sub><em>G</em></sub><sup>∘<em>n</em></sup>(<em>R</em><sub>τ</sub>(<em>D</em><sub><em>k</em></sub>)) − Π<sub>τ,<em>k</em></sub>‖<sub>𝒮₁</sub> versus iteration <em>n</em> for stages <em>k</em> = 2, 3, 4 (τ = 0.1, ε₀ = 0.35), computed live from exact <em>T</em><sub><em>k</em></sub><sup>Herm</sup> eigenvalues and falling below IEEE 754 double-precision resolution by <em>n</em> = 9–12.
+        <strong>(b)</strong> Corresponding trace trajectories normalized by the exact spectral counts <em>N</em><sub><em>D</em><sub><em>k</em></sub></sub>(τ<sup>−1/2</sup>) = 8, 93, 1100.
+      </div>
+    </section>
+
+    <!-- Figure 4 Card -->
+    <section id="card-fig4" class="figure-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3.5 border-b border-slate-100 bg-slate-50/60">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Section V · Lemma 5.1 · Theorem 5.1</span>
+          <h2 class="text-base font-bold text-slate-900">Figure 4 — Fredholm-Module Compression &amp; Schatten Acceleration</h2>
+        </div>
+        <button data-download="fig4" data-filename="fig4_fredholm_compression.png" class="dl-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          Download PNG (300 DPI)
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 bg-white">
+        <canvas id="canvas-fig4" class="figure-canvas rounded-lg"></canvas>
+      </div>
+      <div class="px-5 py-4 bg-slate-50/70 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed serif-caption">
+        <strong class="text-slate-900">Figure 4 (Section V):</strong> <em>Doubly-exponential Schatten acceleration and Fredholm-module compression (Lemma 5.1, Theorem 5.1).</em>
+        <strong>(a)</strong> Log-log plot of the Fredholm defect 1 − <em>F</em><sub><em>n</em></sub>(λ)² versus |λ| for <em>n</em> = 0, 1, 2 (τ = 0.1), matching the theoretical asymptotic slopes 2(2τ)<sup>−2<sup><em>n</em></sup></sup>|λ|<sup>−2<sup><em>n</em>+1</sup></sup> (−2, −4, −8).
+        <strong>(b)</strong> Stage <em>k</em> = 3 operator-norm convergence ‖<em>F</em><sub><em>n</em></sub> − <em>F</em><sub>∞,τ</sub>‖<sub>op</sub> and trace-norm defect convergence ‖(<em>I</em> − <em>F</em><sub><em>n</em></sub>²) − Π<sub>def</sub>‖<sub>𝒮₁</sub> (rank Π<sub>def</sub> = 42). <em>Inset:</em> Numerical rank compression of the trigonometric commutator [<em>F</em><sub><em>n</em></sub>, <em>e</em><sub>2</sub> ⊗ <em>M</em>] from 4770 (<em>n</em> = 0) to exact finite rank 102 (<em>n</em> = ∞).
+      </div>
+    </section>
+
+    <!-- Figure 5 Card -->
+    <section id="card-fig5" class="figure-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-5 py-3.5 border-b border-slate-100 bg-slate-50/60">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-700">Section VI · Proposition 6.1 · Corollary 6.2 · Table 4</span>
+          <h2 class="text-base font-bold text-slate-900">Figure 5 — Non-Commuting BCH Synthesis, Rigidity &amp; Confining Scope Boundary</h2>
+        </div>
+        <button data-download="fig5" data-filename="fig5_bch_rigidity_confining_boundary.png" class="dl-single-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 hover:text-slate-900 transition cursor-pointer self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+          Download PNG (300 DPI)
+        </button>
+      </div>
+      <div class="p-3 sm:p-5 bg-white">
+        <canvas id="canvas-fig5" class="figure-canvas rounded-lg"></canvas>
+      </div>
+      <div class="px-5 py-4 bg-slate-50/70 border-t border-slate-100 text-xs sm:text-sm text-slate-700 leading-relaxed serif-caption">
+        <strong class="text-slate-900">Figure 5 (Section VI):</strong> <em>Non-commuting prime-channel synthesis and scope boundary to confined dynamics.</em>
+        <strong>(a)</strong> Fourth-order symmetric BCH residual for Ω̂<sub><em>G</em></sub>(<em>e</em><sup>αC̃₂/2</sup><em>e</em><sup>αC̃₃</sup><em>e</em><sup>αC̃₂/2</sup>) at <em>k</em> = 3 computed live via 30×30 eigendecomposition, confirming exact <em>O</em>(α⁵) scaling (Proposition 6.1). <em>Inset:</em> Intermediate numerical bulk level-spacing ratios ⟨<em>r</em>⟩<sub>bulk</sub> for log <em>A</em><sub>sym</sub>(0.5) and Ω̂<sub><em>G</em></sub>(<em>A</em><sub>sym</sub>(0.5)) on <em>V</em><sub>χ₀</sub> (<em>k</em> = 8, 9, 10; Table 4), remaining below the GOE benchmark (0.5307).
+        <strong>(b)</strong> Strictly confining logarithmic potential <em>V</em>(<em>y</em>) = <em>y</em>(1 − <em>e</em><sup>−<em>y</em></sup>) extracted from <em>f</em>(<em>e</em><sup><em>y</em></sup>) = exp(−<em>V</em>(<em>y</em>)), overlaid with prime-localized envelopes <em>f</em><sub><em>p</em></sub>(<em>y</em>) = <em>f</em>(<em>e</em><sup><em>y</em> − ln <em>p</em></sup>) (<em>p</em> = 2, 3, 5, 7) on the linear right-hand ramp (<em>y</em> &gt; 0).
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
+    All spectra (<em>T</em><sub>2</sub><sup>Herm</sup>, <em>T</em><sub>3</sub><sup>Herm</sup>, <em>T</em><sub>4</sub><sup>Herm</sup>, and 30×30 prime channels C̃<sub>2</sub>, C̃<sub>3</sub>) are computed live in-browser in IEEE 754 float64 via Householder tridiagonalization + implicit QL.
+  </footer>
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 1. CONSTANTS & PUBLICATION PALETTE
+  // =========================================================================
+  const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
+  const X_MAX = 2.8874748500399974;
+  const COLORS = {
+    blue: "#4C72B0",
+    green: "#55A868",
+    orange: "#DD8452",
+    red: "#C44E52",
+    cyan: "#64B5CD",
+    charcoal: "#222222",
+    gray: "#777777",
+    grid: "#E2E8F0",
+  };
+  const SERIF = "Georgia, 'Times New Roman', Times, serif";
+
+  // Logical canvas dimensions (scaled by 3x for crisp 300-DPI PNG export)
+  const LOGICAL_W = 1140;
+  const LOGICAL_H = 450;
+  const EXPORT_SCALE = 3;
+
+  // =========================================================================
+  // 2. FAST HOUSEHOLDER TRIDIAGONALIZATION + IMPLICIT QL EIGENSOLVER
+  // =========================================================================
+  /**
+   * Computes eigenvalues (and optionally eigenvectors) of an n x n real symmetric
+   * matrix stored in flat row-major Float64Array A (length n*n).
+   * Returns { values: Float64Array(n), vectors: Float64Array(n*n) | null }
+   * Eigenvectors (if requested) are stored as columns: V[i*n + j] is i-th entry of j-th vector.
+   */
+  function symmetricEigh(A, n, computeVecs = false) {
+    const z = new Float64Array(A); // Copy so input is untouched
+    const d = new Float64Array(n);
+    const e = new Float64Array(n);
+
+    // --- Householder tridiagonalization (tred2) ---
+    for (let i = n - 1; i > 0; i--) {
+      const l = i - 1;
+      let h = 0.0;
+      let scale = 0.0;
+      if (l > 0) {
+        const rowOff = i * n;
+        for (let k = 0; k <= l; k++) {
+          scale += Math.abs(z[rowOff + k]);
+        }
+        if (scale === 0.0) {
+          e[i] = z[rowOff + l];
+        } else {
+          for (let k = 0; k <= l; k++) {
+            const v = z[rowOff + k] / scale;
+            z[rowOff + k] = v;
+            h += v * v;
+          }
+          let f = z[rowOff + l];
+          let g = f >= 0.0 ? -Math.sqrt(h) : Math.sqrt(h);
+          e[i] = scale * g;
+          h -= f * g;
+          z[rowOff + l] = f - g;
+          f = 0.0;
+          for (let j = 0; j <= l; j++) {
+            if (computeVecs) z[j * n + i] = z[rowOff + j] / h;
+            let gSum = 0.0;
+            const jOff = j * n;
+            for (let k = 0; k <= j; k++) gSum += z[jOff + k] * z[rowOff + k];
+            for (let k = j + 1; k <= l; k++) gSum += z[k * n + j] * z[rowOff + k];
+            e[j] = gSum / h;
+            f += e[j] * z[rowOff + j];
+          }
+          const hh = f / (h + h);
+          for (let j = 0; j <= l; j++) {
+            const fVal = z[rowOff + j];
+            const gVal = e[j] - hh * fVal;
+            e[j] = gVal;
+            const jOff = j * n;
+            for (let k = 0; k <= j; k++) {
+              z[jOff + k] -= fVal * e[k] + gVal * z[rowOff + k];
+            }
+          }
+        }
+      } else {
+        e[i] = z[i * n + l];
+      }
+      d[i] = h;
+    }
+
+    if (computeVecs) d[0] = 0.0;
+    e[0] = 0.0;
+
+    if (computeVecs) {
+      for (let i = 0; i < n; i++) {
+        const l = i - 1;
+        if (d[i] !== 0.0) {
+          const rowOff = i * n;
+          for (let j = 0; j <= l; j++) {
+            let g = 0.0;
+            for (let k = 0; k <= l; k++) g += z[rowOff + k] * z[k * n + j];
+            for (let k = 0; k <= l; k++) z[k * n + j] -= g * z[k * n + i];
+          }
+        }
+        d[i] = z[i * n + i];
+        z[i * n + i] = 1.0;
+        for (let j = 0; j <= l; j++) {
+          z[j * n + i] = 0.0;
+          z[i * n + j] = 0.0;
+        }
+      }
+    } else {
+      for (let i = 0; i < n; i++) d[i] = z[i * n + i];
+    }
+
+    // --- Implicit QL with Wilkinson shifts (tql2) ---
+    for (let i = 1; i < n; i++) e[i - 1] = e[i];
+    e[n - 1] = 0.0;
+
+    for (let l = 0; l < n; l++) {
+      let iter = 0;
+      while (true) {
+        let m = l;
+        for (; m < n - 1; m++) {
+          const dd = Math.abs(d[m]) + Math.abs(d[m + 1]);
+          if (Math.abs(e[m]) + dd === dd) break;
+        }
+        if (m === l) break;
+        if (++iter > 60) break;
+
+        let g = (d[l + 1] - d[l]) / (2.0 * e[l]);
+        let r = Math.hypot(g, 1.0);
+        g = d[m] - d[l] + e[l] / (g + (g >= 0.0 ? Math.abs(r) : -Math.abs(r)));
+        let s = 1.0;
+        let c = 1.0;
+        let p = 0.0;
+
+        for (let i = m - 1; i >= l; i--) {
+          let f = s * e[i];
+          const b = c * e[i];
+          r = Math.hypot(f, g);
+          e[i + 1] = r;
+          if (r === 0.0) {
+            d[i + 1] -= p;
+            e[m] = 0.0;
+            break;
+          }
+          s = f / r;
+          c = g / r;
+          g = d[i + 1] - p;
+          r = (d[i] - g) * s + 2.0 * c * b;
+          p = s * r;
+          d[i + 1] = g + p;
+          g = c * r - b;
+
+          if (computeVecs) {
+            for (let k = 0; k < n; k++) {
+              const idx1 = k * n + i + 1;
+              const idx0 = k * n + i;
+              const fVec = z[idx1];
+              z[idx1] = s * z[idx0] + c * fVec;
+              z[idx0] = c * z[idx0] - s * fVec;
+            }
+          }
+        }
+        if (r === 0.0 && iter > 0) continue;
+        d[l] -= p;
+        e[l] = g;
+        e[m] = 0.0;
+      }
+    }
+
+    // Sort eigenvalues ascending
+    if (!computeVecs) {
+      d.sort();
+      return { values: d, vectors: null };
+    }
+    return { values: d, vectors: z };
+  }
+
+  // =========================================================================
+  // 3. CORE MATHEMATICAL OPERATORS (Papers 1-3)
+  // =========================================================================
+  function primorial(k) {
+    let prod = 1;
+    const ps = [];
+    for (let i = 0; i < k; i++) {
+      prod *= PRIMES[i];
+      ps.push(PRIMES[i]);
+    }
+    return { nk: prod, primes: ps };
+  }
+
+  function fPos(x) {
+    if (x <= 1e-3) return 0.0;
+    return Math.exp(((1.0 - x) / x) * Math.log(x));
+  }
+
+  function fOdd(x) {
+    if (x === 0.0) return 0.0;
+    return Math.sign(x) * fPos(Math.abs(x));
+  }
+
+  function superGaussian(lam, tau) {
+    const u = tau * lam * lam;
+    if (u === 0.0) return 1.0;
+    return Math.exp(-u * Math.log1p(u));
+  }
+
+  function oddBoundedTransform(lam, tau) {
+    const s = Math.sqrt(tau) * lam;
+    return s / Math.sqrt(1.0 + tau * lam * lam);
+  }
+
+  function iterateFredholmScalar(lam, tau, n) {
+    let v = oddBoundedTransform(lam, tau);
+    for (let i = 0; i < n; i++) v = fOdd(v);
+    return v;
+  }
+
+  function buildTHerm(k) {
+    const { nk, primes } = primorial(k);
+    const mat = new Float64Array(nk * nk);
+    const invSqrtNk = 1.0 / Math.sqrt(nk);
+    const twoPiOverNk = (2.0 * Math.PI) / nk;
+    const invSqrtP = primes.map(p => 1.0 / Math.sqrt(p));
+
+    for (let a = 0; a < nk; a++) {
+      for (let b = a; b < nk; b++) {
+        const ab = (a * b) % nk;
+        let sum = 0.0;
+        for (let idx = 0; idx < primes.length; idx++) {
+          const p = primes[idx];
+          sum += invSqrtP[idx] * Math.cos(twoPiOverNk * ((ab * p) % nk));
+        }
+        const val = sum * invSqrtNk;
+        mat[a * nk + b] = val;
+        mat[b * nk + a] = val;
+      }
+    }
+    return { mat, nk, primes };
+  }
+
+  function buildPrimeChannel(k, p) {
+    const { nk } = primorial(k);
+    const mat = new Float64Array(nk * nk);
+    const scale = 1.0 / Math.sqrt(p * nk);
+    const twoPiOverNk = (2.0 * Math.PI) / nk;
+    for (let a = 0; a < nk; a++) {
+      for (let b = a; b < nk; b++) {
+        const val = Math.cos(twoPiOverNk * ((a * b * p) % nk)) * scale;
+        mat[a * nk + b] = val;
+        mat[b * nk + a] = val;
+      }
+    }
+    return { mat, nk };
+  }
+
+  // Matrix utilities for 30x30 BCH verification
+  function matMul(A, B, n) {
+    const C = new Float64Array(n * n);
+    for (let i = 0; i < n; i++) {
+      const iOff = i * n;
+      for (let k = 0; k < n; k++) {
+        const aik = A[iOff + k];
+        if (aik === 0) continue;
+        const kOff = k * n;
+        for (let j = 0; j < n; j++) {
+          C[iOff + j] += aik * B[kOff + j];
+        }
+      }
+    }
+    return C;
+  }
+
+  function channelExpClosedForm(Cp, n, alpha) {
+    const Cp2 = matMul(Cp, Cp, n);
+    const sh = Math.sinh(alpha);
+    const chm1 = Math.cosh(alpha) - 1.0;
+    const out = new Float64Array(n * n);
+    for (let i = 0; i < n * n; i++) {
+      out[i] = sh * Cp[i] + chm1 * Cp2[i];
+    }
+    for (let i = 0; i < n; i++) out[i * n + i] += 1.0;
+    return out;
+  }
+
+  function omegaGMatrix(A, n) {
+    const { values, vectors } = symmetricEigh(A, n, true);
+    const fVals = new Float64Array(n);
+    for (let j = 0; j < n; j++) fVals[j] = fPos(values[j]);
+    const out = new Float64Array(n * n);
+    for (let i = 0; i < n; i++) {
+      for (let j = i; j < n; j++) {
+        let s = 0.0;
+        for (let k = 0; k < n; k++) {
+          s += vectors[i * n + k] * fVals[k] * vectors[j * n + k];
+        }
+        out[i * n + j] = s;
+        out[j * n + i] = s;
+      }
+    }
+    return out;
+  }
+
+  function bchFourthOrderApprox(Cp, Cq, n, alpha) {
+    const N2 = n * n;
+    const X = new Float64Array(N2);
+    const Y = new Float64Array(N2);
+    const S = new Float64Array(N2);
+    for (let i = 0; i < N2; i++) {
+      X[i] = alpha * Cp[i];
+      Y[i] = alpha * Cq[i];
+      S[i] = X[i] + Y[i];
+    }
+    const XY = matMul(X, Y, n);
+    const YX = matMul(Y, X, n);
+    const comm = new Float64Array(N2);
+    for (let i = 0; i < N2; i++) comm[i] = XY[i] - YX[i];
+
+    const Xc = matMul(X, comm, n);
+    const cX = matMul(comm, X, n);
+    const Yc = matMul(Y, comm, n);
+    const cY = matMul(comm, Y, n);
+    const C3 = new Float64Array(N2);
+    for (let i = 0; i < N2; i++) {
+      C3[i] = (-1.0 / 24.0) * (Xc[i] - cX[i]) - (1.0 / 12.0) * (Yc[i] - cY[i]);
+    }
+
+    const S2 = matMul(S, S, n);
+    const S3 = matMul(S2, S, n);
+    const S4 = matMul(S2, S2, n);
+    const SC3 = matMul(S, C3, n);
+    const C3S = matMul(C3, S, n);
+
+    const out = new Float64Array(N2);
+    for (let i = 0; i < N2; i++) {
+      out[i] = -S2[i] + 0.5 * S3[i] + (1.0 / 3.0) * S4[i] - (SC3[i] + C3S[i]);
+    }
+    for (let i = 0; i < n; i++) out[i * n + i] += 1.0;
+    return out;
+  }
+
+  // =========================================================================
+  // 4. PUBLICATION-GRADE CANVAS 2D PLOTTING ENGINE
+  // =========================================================================
+  const SUP_MAP = {
+    "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴",
+    "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹",
+    "-": "⁻", "+": "⁺"
+  };
+  function toSup(num) {
+    return String(num).split("").map(ch => SUP_MAP[ch] || ch).join("");
+  }
+
+  class PlotAxes {
+    constructor(ctx, rect, opts) {
+      this.ctx = ctx;
+      this.x0 = rect.x;
+      this.y0 = rect.y;
+      this.w = rect.w;
+      this.h = rect.h;
+      this.xMin = opts.xMin;
+      this.xMax = opts.xMax;
+      this.yMin = opts.yMin;
+      this.yMax = opts.yMax;
+      this.xScale = opts.xScale || "linear";
+      this.yScale = opts.yScale || "linear";
+      this.title = opts.title || "";
+      this.xLabel = opts.xLabel || "";
+      this.yLabel = opts.yLabel || "";
+      this.xTicks = opts.xTicks || null;
+      this.yTicks = opts.yTicks || null;
+      this.xTickLabels = opts.xTickLabels || null;
+      this.yTickLabels = opts.yTickLabels || null;
+      this.fontSize = opts.fontSize || 11;
+      this.titleSize = opts.titleSize || 13;
+      this.isInset = Boolean(opts.isInset);
+    }
+
+    mapX(x) {
+      if (this.xScale === "log") {
+        const lx = Math.log10(x);
+        const lMin = Math.log10(this.xMin);
+        const lMax = Math.log10(this.xMax);
+        return this.x0 + ((lx - lMin) / (lMax - lMin)) * this.w;
+      }
+      return this.x0 + ((x - this.xMin) / (this.xMax - this.xMin)) * this.w;
+    }
+
+    mapY(y) {
+      if (this.yScale === "log") {
+        const ly = Math.log10(Math.max(y, this.yMin * 1e-4));
+        const lMin = Math.log10(this.yMin);
+        const lMax = Math.log10(this.yMax);
+        return this.y0 + this.h - ((ly - lMin) / (lMax - lMin)) * this.h;
+      }
+      return this.y0 + this.h - ((y - this.yMin) / (this.yMax - this.yMin)) * this.h;
+    }
+
+    drawFrame() {
+      const ctx = this.ctx;
+      ctx.save();
+
+      // Background fill (especially crisp for insets)
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(this.x0, this.y0, this.w, this.h);
+
+      // Gridlines
+      ctx.strokeStyle = COLORS.grid;
+      ctx.lineWidth = 0.8;
+      ctx.setLineDash([3, 3]);
+
+      const xt = this.xTicks || this._autoTicks(this.xMin, this.xMax, this.xScale, 6);
+      const yt = this.yTicks || this._autoTicks(this.yMin, this.yMax, this.yScale, 5);
+
+      for (const v of xt) {
+        const px = this.mapX(v);
+        if (px > this.x0 + 1 && px < this.x0 + this.w - 1) {
+          ctx.beginPath();
+          ctx.moveTo(px, this.y0);
+          ctx.lineTo(px, this.y0 + this.h);
+          ctx.stroke();
+        }
+      }
+      for (const v of yt) {
+        const py = this.mapY(v);
+        if (py > this.y0 + 1 && py < this.y0 + this.h - 1) {
+          ctx.beginPath();
+          ctx.moveTo(this.x0, py);
+          ctx.lineTo(this.x0 + this.w, py);
+          ctx.stroke();
+        }
+      }
+
+      // Outer box
+      ctx.setLineDash([]);
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = this.isInset ? 0.9 : 1.1;
+      ctx.strokeRect(this.x0, this.y0, this.w, this.h);
+
+      // Ticks & labels
+      ctx.fillStyle = "#1e293b";
+      ctx.font = `${this.fontSize}px ${SERIF}`;
+
+      // X ticks
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      xt.forEach((v, idx) => {
+        const px = this.mapX(v);
+        if (px < this.x0 - 1 || px > this.x0 + this.w + 1) return;
+        ctx.beginPath();
+        ctx.moveTo(px, this.y0 + this.h);
+        ctx.lineTo(px, this.y0 + this.h + (this.isInset ? 3 : 4.5));
+        ctx.stroke();
+        const lbl = this.xTickLabels ? this.xTickLabels[idx] : this._fmtTick(v, this.xScale);
+        ctx.fillText(lbl, px, this.y0 + this.h + (this.isInset ? 4.5 : 7));
+      });
+
+      // Y ticks
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      yt.forEach((v, idx) => {
+        const py = this.mapY(v);
+        if (py < this.y0 - 1 || py > this.y0 + this.h + 1) return;
+        ctx.beginPath();
+        ctx.moveTo(this.x0, py);
+        ctx.lineTo(this.x0 - (this.isInset ? 3 : 4.5), py);
+        ctx.stroke();
+        const lbl = this.yTickLabels ? this.yTickLabels[idx] : this._fmtTick(v, this.yScale);
+        ctx.fillText(lbl, this.x0 - (this.isInset ? 5 : 7), py);
+      });
+
+      // Title
+      if (this.title) {
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `bold ${this.titleSize}px ${SERIF}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(this.title, this.x0 + this.w / 2, this.y0 - (this.isInset ? 5 : 10));
+      }
+
+      // X label
+      if (this.xLabel) {
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `${this.fontSize + 1}px ${SERIF}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        ctx.fillText(this.xLabel, this.x0 + this.w / 2, this.y0 + this.h + 26);
+      }
+
+      // Y label
+      if (this.yLabel) {
+        ctx.save();
+        ctx.translate(this.x0 - 50, this.y0 + this.h / 2);
+        ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = `${this.fontSize + 1}px ${SERIF}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(this.yLabel, 0, 0);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    _autoTicks(min, max, scale, count) {
+      if (scale === "log") {
+        const pMin = Math.ceil(Math.log10(min));
+        const pMax = Math.floor(Math.log10(max));
+        const span = pMax - pMin;
+        const step = Math.max(1, Math.ceil(span / count));
+        const out = [];
+        for (let p = pMin; p <= pMax; p += step) out.push(Math.pow(10, p));
+        return out;
+      }
+      const step = (max - min) / count;
+      const out = [];
+      for (let i = 0; i <= count; i++) out.push(min + i * step);
+      return out;
+    }
+
+    _fmtTick(v, scale) {
+      if (scale === "log") {
+        const p = Math.round(Math.log10(v));
+        return `10${toSup(p)}`;
+      }
+      if (Math.abs(v) < 1e-12) return "0";
+      if (Number.isInteger(v)) return String(v);
+      return Number(v.toPrecision(3)).toString();
+    }
+
+    clip(fn) {
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(this.x0, this.y0, this.w, this.h);
+      ctx.clip();
+      fn(ctx);
+      ctx.restore();
+    }
+
+    plotLine(xs, ys, opts = {}) {
+      this.clip(ctx => {
+        ctx.strokeStyle = opts.color || COLORS.blue;
+        ctx.lineWidth = opts.lineWidth || 1.8;
+        ctx.globalAlpha = opts.alpha !== undefined ? opts.alpha : 1.0;
+        ctx.setLineDash(opts.dash || []);
+        ctx.beginPath();
+        let started = false;
+        for (let i = 0; i < xs.length; i++) {
+          const x = xs[i], y = ys[i];
+          if (!Number.isFinite(x) || !Number.isFinite(y)) { started = false; continue; }
+          if (this.xScale === "log" && x <= 0) { started = false; continue; }
+          if (this.yScale === "log" && y <= 0) { started = false; continue; }
+          const px = this.mapX(x);
+          const py = this.mapY(y);
+          if (!started) { ctx.moveTo(px, py); started = true; }
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+
+        if (opts.marker) {
+          ctx.setLineDash([]);
+          ctx.fillStyle = opts.color || COLORS.blue;
+          const r = opts.markerSize || 3.5;
+          for (let i = 0; i < xs.length; i++) {
+            const px = this.mapX(xs[i]);
+            const py = this.mapY(ys[i]);
+            this._drawMarker(ctx, px, py, opts.marker, r);
+          }
+        }
+      });
+    }
+
+    _drawMarker(ctx, px, py, type, r) {
+      ctx.beginPath();
+      if (type === "o") {
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (type === "s") {
+        ctx.fillRect(px - r, py - r, 2 * r, 2 * r);
+      } else if (type === "^") {
+        ctx.moveTo(px, py - r * 1.25);
+        ctx.lineTo(px - r * 1.15, py + r * 0.95);
+        ctx.lineTo(px + r * 1.15, py + r * 0.95);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    fillBetween(xs, y0Val, ys, color, alpha = 0.09) {
+      this.clip(ctx => {
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        const baseY = this.mapY(y0Val);
+        ctx.moveTo(this.mapX(xs[0]), baseY);
+        for (let i = 0; i < xs.length; i++) {
+          ctx.lineTo(this.mapX(xs[i]), this.mapY(ys[i]));
+        }
+        ctx.lineTo(this.mapX(xs[xs.length - 1]), baseY);
+        ctx.closePath();
+        ctx.fill();
+      });
+    }
+
+    vSpan(x1, x2, color, alpha = 0.09) {
+      this.clip(ctx => {
+        ctx.fillStyle = color;
+        ctx.globalAlpha = alpha;
+        const px1 = this.mapX(x1);
+        const px2 = this.mapX(x2);
+        ctx.fillRect(px1, this.y0, px2 - px1, this.h);
+      });
+    }
+
+    vLine(x, color = "#888888", dash = [2, 3], lw = 1.1) {
+      this.clip(ctx => {
+        const px = this.mapX(x);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(px, this.y0);
+        ctx.lineTo(px, this.y0 + this.h);
+        ctx.stroke();
+      });
+    }
+
+    hLine(y, color = "#333333", dash = [2, 3], lw = 1.1) {
+      this.clip(ctx => {
+        const py = this.mapY(y);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lw;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(this.x0, py);
+        ctx.lineTo(this.x0 + this.w, py);
+        ctx.stroke();
+      });
+    }
+
+    drawLegend(items, loc = "upper right", opts = {}) {
+      const ctx = this.ctx;
+      ctx.save();
+      const fs = opts.fontSize || (this.isInset ? 8.5 : 10.5);
+      const cols = opts.ncol || 1;
+      const padX = opts.padX || 8;
+      const padY = opts.padY || 6;
+      const rowH = fs + 6;
+      const swatchW = 20;
+      ctx.font = `${fs}px ${SERIF}`;
+
+      const rowsPerCol = Math.ceil(items.length / cols);
+      const colWidths = new Array(cols).fill(0);
+      items.forEach((it, idx) => {
+        const c = Math.floor(idx / rowsPerCol);
+        const w = ctx.measureText(it.label).width + swatchW + 10;
+        if (w > colWidths[c]) colWidths[c] = w;
+      });
+      const boxW = colWidths.reduce((a, b) => a + b, 0) + padX * 2 + (cols - 1) * 8;
+      const boxH = rowsPerCol * rowH + padY * 2 - 3;
+
+      const margin = this.isInset ? 5 : 9;
+      let bx = this.x0 + margin;
+      let by = this.y0 + margin;
+      if (loc.includes("right")) bx = this.x0 + this.w - boxW - margin;
+      if (loc.includes("lower")) by = this.y0 + this.h - boxH - margin;
+
+      ctx.fillStyle = "rgba(255, 255, 255, 0.93)";
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.roundRect(bx, by, boxW, boxH, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      items.forEach((it, idx) => {
+        const c = Math.floor(idx / rowsPerCol);
+        const r = idx % rowsPerCol;
+        let xStart = bx + padX;
+        for (let k = 0; k < c; k++) xStart += colWidths[k] + 8;
+        const cy = by + padY + r * rowH + fs / 2;
+
+        if (it.type === "box") {
+          ctx.fillStyle = it.color;
+          ctx.globalAlpha = it.alpha !== undefined ? it.alpha : 1.0;
+          ctx.fillRect(xStart + 2, cy - 4.5, 14, 9);
+          ctx.globalAlpha = 1.0;
+        } else if (it.type === "dot") {
+          ctx.fillStyle = it.color;
+          ctx.beginPath();
+          ctx.arc(xStart + 9, cy, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = it.color;
+          ctx.lineWidth = it.lineWidth || 1.8;
+          ctx.setLineDash(it.dash || []);
+          ctx.beginPath();
+          ctx.moveTo(xStart, cy);
+          ctx.lineTo(xStart + swatchW, cy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          if (it.marker) {
+            ctx.fillStyle = it.color;
+            this._drawMarker(ctx, xStart + swatchW / 2, cy, it.marker, 3.2);
+          }
+        }
+        ctx.fillStyle = "#1e293b";
+        ctx.fillText(it.label, xStart + swatchW + 6, cy);
+      });
+      ctx.restore();
+    }
+
+    drawAnnotation(text, targetX, targetY, textX, textY, opts = {}) {
+      const ctx = this.ctx;
+      ctx.save();
+      const px = this.mapX(targetX);
+      const py = this.mapY(targetY);
+      const tx = this.mapX(textX);
+      const ty = this.mapY(textY);
+      const fs = opts.fontSize || 10.5;
+      ctx.font = `${fs}px ${SERIF}`;
+      const tw = ctx.measureText(text).width;
+      const bw = tw + 12;
+      const bh = fs + 10;
+
+      // Arrow
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(px, py);
+      ctx.stroke();
+
+      // Arrowhead
+      const ang = Math.atan2(py - ty, px - tx);
+      const head = 6;
+      ctx.beginPath();
+      ctx.moveTo(px, py);
+      ctx.lineTo(px - head * Math.cos(ang - 0.4), py - head * Math.sin(ang - 0.4));
+      ctx.lineTo(px - head * Math.cos(ang + 0.4), py - head * Math.sin(ang + 0.4));
+      ctx.closePath();
+      ctx.fillStyle = "#334155";
+      ctx.fill();
+
+      // Text box
+      if (opts.box !== false) {
+        ctx.fillStyle = "rgba(255,255,255,0.94)";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.roundRect(tx - bw / 2, ty - bh / 2, bw, bh, 4);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.fillStyle = "#0f172a";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, tx, ty);
+      ctx.restore();
+    }
+  }
+
+  function setupCanvas(id) {
+    const canvas = document.getElementById(id);
+    canvas.width = LOGICAL_W * EXPORT_SCALE;
+    canvas.height = LOGICAL_H * EXPORT_SCALE;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+    return ctx;
+  }
+
+  // Standard two-panel layout rectangles
+  const LEFT_RECT = { x: 78, y: 42, w: 465, h: 342 };
+  const RIGHT_RECT = { x: 642, y: 42, w: 465, h: 342 };
+
+  // =========================================================================
+  // 5. RENDER ALL 5 FIGURES
+  // =========================================================================
+
+  // --- FIGURE 1: Fiber Bandpass Gating & V_{chi_0} Basins ---
+  function renderFigure1() {
+    const ctx = setupCanvas("canvas-fig1");
+
+    // Panel (a)
+    const ax1 = new PlotAxes(ctx, LEFT_RECT, {
+      xMin: -3.4, xMax: 3.4, yMin: -1.25, yMax: 1.25,
+      xTicks: [-3, -2, -1, 0, 1, 2, 3],
+      yTicks: [-1.0, -0.5, 0.0, 0.5, 1.0],
+      title: "(a) Odd Feedback Bandpass Convergence (x_max ≈ 2.8875)",
+      xLabel: "Spectral coordinate x",
+      yLabel: "Iterated map f_odd∘n(x)",
+    });
+    ax1.drawFrame();
+    ax1.vSpan(0.5, X_MAX, COLORS.green, 0.09);
+    ax1.vSpan(-X_MAX, -0.5, COLORS.green, 0.09);
+    for (const b of [-X_MAX, -0.5, 0.5, X_MAX]) ax1.vLine(b, "#888888", [2, 3], 1.0);
+
+    const N = 1600;
+    const xs = new Float64Array(N);
+    for (let i = 0; i < N; i++) xs[i] = -3.4 + (6.8 * i) / (N - 1);
+    const iters = [1, 2, 4, 8];
+    const cols = [COLORS.blue, COLORS.green, COLORS.red, COLORS.charcoal];
+    iters.forEach((n, idx) => {
+      const ys = new Float64Array(N);
+      for (let i = 0; i < N; i++) {
+        let v = xs[i];
+        for (let k = 0; k < n; k++) v = fOdd(v);
+        ys[i] = v;
+      }
+      ax1.plotLine(xs, ys, { color: cols[idx], lineWidth: 1.7 });
+    });
+
+    // Fixed points {-1, 0, +1}
+    ax1.clip(c => {
+      c.fillStyle = "#D62728";
+      for (const p of [-1, 0, 1]) {
+        c.beginPath();
+        c.arc(ax1.mapX(p), ax1.mapY(p), 4.2, 0, Math.PI * 2);
+        c.fill();
+      }
+    });
+
+    ax1.drawLegend([
+      { label: "f_odd∘¹(x)", color: COLORS.blue },
+      { label: "f_odd∘²(x)", color: COLORS.green },
+      { label: "f_odd∘⁴(x)", color: COLORS.red },
+      { label: "f_odd∘⁸(x)", color: COLORS.charcoal },
+      { label: "Bandpass (1/2, x_max)", color: COLORS.green, type: "box", alpha: 0.25 },
+      { label: "Fixed points σ(C̃_p)", color: "#D62728", type: "dot" },
+    ], "lower right", { fontSize: 9.8 });
+
+    // Panel (b): Exact Table 2 counts on V_{chi_0}
+    const table2 = [
+      { k: 1,  act: 1,    bp: 1,   bn: 0,   abs: 0,   ej: 0 },
+      { k: 2,  act: 3,    bp: 1,   bn: 2,   abs: 0,   ej: 0 },
+      { k: 3,  act: 7,    bp: 2,   bn: 3,   abs: 2,   ej: 0 },
+      { k: 4,  act: 15,   bp: 6,   bn: 5,   abs: 3,   ej: 1 },
+      { k: 5,  act: 31,   bp: 11,  bn: 14,  abs: 4,   ej: 2 },
+      { k: 6,  act: 63,   bp: 27,  bn: 21,  abs: 7,   ej: 8 },
+      { k: 7,  act: 127,  bp: 36,  bn: 40,  abs: 20,  ej: 31 },
+      { k: 8,  act: 255,  bp: 75,  bn: 84,  abs: 27,  ej: 69 },
+      { k: 9,  act: 511,  bp: 142, bn: 126, abs: 68,  ej: 175 },
+      { k: 10, act: 1023, bp: 268, bn: 252, abs: 119, ej: 384 },
+      { k: 11, act: 2047, bp: 461, bn: 626, abs: 164, ej: 796 },
+    ];
+
+    const ax2 = new PlotAxes(ctx, RIGHT_RECT, {
+      xMin: 0.3, xMax: 11.7, yMin: 0, yMax: 105,
+      xTicks: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+      yTicks: [0, 20, 40, 60, 80, 100],
+      title: "(b) Principal-Character Block V_χ₀ Basin Partition (k = 1–11)",
+      xLabel: "Primorial stage k (dim V_χ₀ = 2ᵏ)",
+      yLabel: "Active Spectrum Fraction (%)",
+    });
+    ax2.drawFrame();
+
+    const barW = 0.68;
+    ax2.clip(c => {
+      for (const row of table2) {
+        const pBp = (100 * row.bp) / row.act;
+        const pBn = (100 * row.bn) / row.act;
+        const pAbs = (100 * row.abs) / row.act;
+        const pEj = (100 * row.ej) / row.act;
+
+        const segs = [
+          { y0: 0, y1: pBp, col: COLORS.blue },
+          { y0: pBp, y1: pBp + pBn, col: COLORS.cyan },
+          { y0: pBp + pBn, y1: pBp + pBn + pAbs, col: COLORS.orange },
+          { y0: pBp + pBn + pAbs, y1: pBp + pBn + pAbs + pEj, col: COLORS.red },
+        ];
+        const pxL = ax2.mapX(row.k - barW / 2);
+        const pxR = ax2.mapX(row.k + barW / 2);
+        for (const s of segs) {
+          if (s.y1 <= s.y0) continue;
+          const pyTop = ax2.mapY(s.y1);
+          const pyBot = ax2.mapY(s.y0);
+          c.fillStyle = s.col;
+          c.fillRect(pxL, pyTop, pxR - pxL, pyBot - pyTop);
+        }
+      }
+    });
+
+    ax2.drawAnnotation("Tr(S₁₁ | V_χ₀) = −165", 11, 53.1, 7.3, 88.5, { fontSize: 10 });
+    ax2.drawLegend([
+      { label: "Basin B(+1)", color: COLORS.blue, type: "box" },
+      { label: "Basin B(−1)", color: COLORS.cyan, type: "box" },
+      { label: "Absorbed (|μ| < 1/2)", color: COLORS.orange, type: "box" },
+      { label: "Ejected (|μ| > x_max)", color: COLORS.red, type: "box" },
+    ], "lower left", { ncol: 2, fontSize: 9.5 });
+  }
+
+  // --- FIGURE 2: Super-Gaussian Resolvent Lifting & Infrared Flatness ---
+  function renderFigure2() {
+    const ctx = setupCanvas("canvas-fig2");
+    const tau = 0.1;
+
+    // Panel (a): Semilog-y UV decay
+    const ax1 = new PlotAxes(ctx, LEFT_RECT, {
+      xMin: 0, xMax: 22, yMin: 1e-60, yMax: 2.0,
+      yScale: "log",
+      xTicks: [0, 4, 8, 12, 16, 20],
+      yTicks: [1e-60, 1e-50, 1e-40, 1e-30, 1e-20, 1e-10, 1],
+      title: "(a) Ultraviolet Decay Comparison (τ = 0.1)",
+      xLabel: "Spectral parameter |λ|",
+      yLabel: "Spectral weight (log scale)",
+    });
+    ax1.drawFrame();
+
+    const N = 800;
+    const lams = new Float64Array(N);
+    const rTau = new Float64Array(N);
+    const heat = new Float64Array(N);
+    const sg = new Float64Array(N);
+    for (let i = 0; i < N; i++) {
+      const l = (22.0 * i) / (N - 1);
+      lams[i] = l;
+      rTau[i] = 1.0 / (1.0 + tau * l * l);
+      heat[i] = Math.exp(-tau * l * l);
+      sg[i] = Math.max(superGaussian(l, tau), 1e-100);
+    }
+
+    ax1.plotLine(lams, rTau, { color: COLORS.blue, dash: [6, 4], lineWidth: 1.8 });
+    ax1.plotLine(lams, heat, { color: COLORS.orange, dash: [8, 3, 2, 3], lineWidth: 1.8 });
+    ax1.plotLine(lams, sg, { color: COLORS.red, lineWidth: 2.0 });
+
+    const lamCross = Math.sqrt((Math.E - 1.0) / tau);
+    ax1.vLine(lamCross, "#333333", [2, 3], 1.2);
+    ax1.drawAnnotation(`Crossover |λ| ≈ ${lamCross.toFixed(2)}`, lamCross, Math.exp(-(Math.E - 1.0)), 11.8, 1e-13, { fontSize: 10 });
+
+    ax1.drawLegend([
+      { label: "Resolvent R_τ(λ) = (1 + τλ²)⁻¹", color: COLORS.blue, dash: [6, 4] },
+      { label: "Heat kernel exp(−τλ²)", color: COLORS.orange, dash: [8, 3, 2, 3] },
+      { label: "Super-Gaussian Ω̂_G(R_τ(λ))", color: COLORS.red },
+    ], "lower left", { fontSize: 9.8 });
+
+    // Panel (b): Log-log IR flatness
+    const ax2 = new PlotAxes(ctx, RIGHT_RECT, {
+      xMin: Math.pow(10, -2.5), xMax: Math.pow(10, 0.2),
+      yMin: 1e-12, yMax: 1.0,
+      xScale: "log", yScale: "log",
+      xTicks: [1e-2, 1e-1, 1],
+      yTicks: [1e-12, 1e-10, 1e-8, 1e-6, 1e-4, 1e-2, 1],
+      title: "(b) Fourth-Order Infrared Flatness Near λ = 0",
+      xLabel: "Low-energy spectral parameter |λ|",
+      yLabel: "Infrared deviation 1 − g(λ)",
+    });
+    ax2.drawFrame();
+
+    const M = 300;
+    const lir = new Float64Array(M);
+    const dR = new Float64Array(M);
+    const dH = new Float64Array(M);
+    const dSG = new Float64Array(M);
+    const ref2 = new Float64Array(M);
+    const ref4 = new Float64Array(M);
+    for (let i = 0; i < M; i++) {
+      const l = Math.pow(10, -2.5 + (2.7 * i) / (M - 1));
+      lir[i] = l;
+      dR[i] = 1.0 - 1.0 / (1.0 + tau * l * l);
+      dH[i] = 1.0 - Math.exp(-tau * l * l);
+      dSG[i] = 1.0 - superGaussian(l, tau);
+      ref2[i] = tau * l * l;
+      ref4[i] = tau * tau * Math.pow(l, 4);
+    }
+
+    ax2.plotLine(lir, ref2, { color: COLORS.gray, dash: [2, 3], lineWidth: 1.1 });
+    ax2.plotLine(lir, ref4, { color: COLORS.gray, dash: [2, 3], lineWidth: 1.1 });
+    ax2.plotLine(lir, dR, { color: COLORS.blue, dash: [6, 4], lineWidth: 1.8 });
+    ax2.plotLine(lir, dH, { color: COLORS.orange, dash: [8, 3, 2, 3], lineWidth: 1.8 });
+    ax2.plotLine(lir, dSG, { color: COLORS.red, lineWidth: 2.0 });
+
+    ax2.drawLegend([
+      { label: "1 − R_τ(λ) ~ τλ²", color: COLORS.blue, dash: [6, 4] },
+      { label: "1 − exp(−τλ²) ~ τλ²", color: COLORS.orange, dash: [8, 3, 2, 3] },
+      { label: "1 − Ω̂_G(R_τ(λ)) ~ τ²λ⁴", color: COLORS.red },
+      { label: "Reference slopes λ², λ⁴", color: COLORS.gray, dash: [2, 3], lineWidth: 1.1 },
+    ], "lower right", { fontSize: 9.8 });
+  }
+
+  // --- FIGURE 3: Trace-Norm Spectral Counting Convergence (Live Spectra!) ---
+  function renderFigure3(hybridCache) {
+    const ctx = setupCanvas("canvas-fig3");
+    const tau = 0.1;
+
+    const ax1 = new PlotAxes(ctx, LEFT_RECT, {
+      xMin: 0.5, xMax: 14.5, yMin: 5e-17, yMax: 2e3,
+      yScale: "log",
+      xTicks: [2, 4, 6, 8, 10, 12, 14],
+      yTicks: [1e-16, 1e-12, 1e-8, 1e-4, 1, 1e3],
+      title: "(a) Super-Exponential 𝒮₁ Convergence (τ = 0.1, ε₀ = 0.35)",
+      xLabel: "Feedback iteration n",
+      yLabel: "Trace-norm error ‖Ω̂_G∘n(R_τ) − Π_{τ,k}‖_{𝒮₁}",
+    });
+    ax1.drawFrame();
+
+    const ax2 = new PlotAxes(ctx, RIGHT_RECT, {
+      xMin: 0.5, xMax: 14.5, yMin: 0.85, yMax: 1.35,
+      xTicks: [2, 4, 6, 8, 10, 12, 14],
+      yTicks: [0.85, 0.95, 1.00, 1.05, 1.15, 1.25, 1.35],
+      title: "(b) Exact Spectral Counting Stabilization",
+      xLabel: "Feedback iteration n",
+      yLabel: "Normalized trace Tr / N_{D_k}(τ⁻¹/²)",
+    });
+    ax2.drawFrame();
+
+    const styles = {
+      2: { color: COLORS.blue, marker: "o", label: "k = 2 (N_{D₂} = 8)" },
+      3: { color: COLORS.green, marker: "s", label: "k = 3 (N_{D₃} = 93)" },
+      4: { color: COLORS.red, marker: "^", label: "k = 4 (N_{D₄} = 1100)" },
+    };
+
+    const legendItems = [];
+    for (const k of [2, 3, 4]) {
+      const lams = hybridCache[k];
+      const len = lams.length;
+      const vals = new Float64Array(len);
+      const tgt = new Uint8Array(len);
+      let exactCount = 0;
+      for (let i = 0; i < len; i++) {
+        const l = lams[i];
+        if (tau * l * l < 1.0) { tgt[i] = 1; exactCount++; }
+        vals[i] = superGaussian(l, tau);
+      }
+
+      const ns = [];
+      const errs = [];
+      const normTraces = [];
+      for (let n = 1; n <= 14; n++) {
+        let tr = 0.0, s1 = 0.0;
+        for (let i = 0; i < len; i++) {
+          tr += vals[i];
+          s1 += Math.abs(vals[i] - tgt[i]);
+        }
+        ns.push(n);
+        errs.push(Math.max(s1, 1e-16));
+        normTraces.push(tr / exactCount);
+        if (n < 14) {
+          for (let i = 0; i < len; i++) vals[i] = fPos(vals[i]);
+        }
+      }
+
+      const st = styles[k];
+      ax1.plotLine(ns, errs, { color: st.color, marker: st.marker, markerSize: 3.6, lineWidth: 1.7 });
+      ax2.plotLine(ns, normTraces, { color: st.color, marker: st.marker, markerSize: 3.6, lineWidth: 1.7 });
+      legendItems.push({ label: st.label, color: st.color, marker: st.marker });
+    }
+
+    ax1.hLine(2.22e-16, "#333333", [2, 3], 1.1);
+    ax1.drawLegend([
+      ...legendItems,
+      { label: "IEEE 754 float64 floor", color: "#333333", dash: [2, 3], lineWidth: 1.1 },
+    ], "lower left", { fontSize: 9.8 });
+
+    ax2.hLine(1.0, "#333333", [2, 3], 1.1);
+    ax2.drawLegend([
+      ...legendItems,
+      { label: "Exact normalized count = 1", color: "#333333", dash: [2, 3], lineWidth: 1.1 },
+    ], "upper right", { fontSize: 9.8 });
+  }
+
+  // --- FIGURE 4: Fredholm-Module Compression & Schatten Acceleration ---
+  function renderFigure4(hybridCache) {
+    const ctx = setupCanvas("canvas-fig4");
+    const tau = 0.1;
+
+    // Panel (a): Log-log Fredholm defect
+    const ax1 = new PlotAxes(ctx, LEFT_RECT, {
+      xMin: Math.pow(10, 0.8), xMax: Math.pow(10, 1.75),
+      yMin: 1e-15, yMax: 1.0,
+      xScale: "log", yScale: "log",
+      xTicks: [10, 20, 30, 50],
+      xTickLabels: ["10", "20", "30", "50"],
+      yTicks: [1e-15, 1e-12, 1e-9, 1e-6, 1e-3, 1],
+      title: "(a) Doubly-Exponential Schatten Decay 2(2τ)⁻²ⁿ|λ|⁻²ⁿ⁺¹",
+      xLabel: "Spectral parameter |λ|",
+      yLabel: "Fredholm defect 1 − F_n(λ)²",
+    });
+    ax1.drawFrame();
+
+    const cols = [COLORS.blue, COLORS.green, COLORS.red];
+    const leg1 = [];
+    for (let n = 0; n <= 2; n++) {
+      const xs = [], ys = [], asy = [];
+      const p2 = 1 << n;
+      for (let i = 0; i < 200; i++) {
+        const l = Math.pow(10, 0.8 + (0.95 * i) / 199);
+        const fn = iterateFredholmScalar(l, tau, n);
+        const def = 1.0 - fn * fn;
+        if (def > 5e-16) {
+          xs.push(l);
+          ys.push(def);
+          asy.push(2.0 * Math.pow(2.0 * tau, -p2) * Math.pow(l, -2 * p2));
+        }
+      }
+      ax1.plotLine(xs, ys, { color: cols[n], lineWidth: 1.9 });
+      ax1.plotLine(xs, asy, { color: cols[n], dash: [5, 4], lineWidth: 1.2, alpha: 0.75 });
+      leg1.push({ label: `n = ${n} exact (slope −${2 * p2})`, color: cols[n] });
+    }
+    ax1.drawLegend(leg1, "lower left", { fontSize: 9.8 });
+
+    // Panel (b): Stage k=3 convergence + commutator rank inset
+    const lam3 = hybridCache[3];
+    const oddCut = Math.pow(3.0 * tau, -0.5);
+    const len = lam3.length;
+    const fn = new Float64Array(len);
+    const finf = new Float64Array(len);
+    const pidef = new Uint8Array(len);
+    let rankDef = 0;
+    for (let i = 0; i < len; i++) {
+      const l = lam3[i];
+      fn[i] = oddBoundedTransform(l, tau);
+      finf[i] = l > oddCut ? 1.0 : (l < -oddCut ? -1.0 : 0.0);
+      if (Math.abs(l) <= oddCut) { pidef[i] = 1; rankDef++; }
+    }
+
+    const ns = [], opErrs = [], s1Errs = [];
+    for (let n = 0; n <= 11; n++) {
+      let maxOp = 0.0, sumS1 = 0.0;
+      for (let i = 0; i < len; i++) {
+        const dOp = Math.abs(fn[i] - finf[i]);
+        if (dOp > maxOp) maxOp = dOp;
+        sumS1 += Math.abs((1.0 - fn[i] * fn[i]) - pidef[i]);
+      }
+      ns.push(n);
+      opErrs.push(Math.max(maxOp, 1e-16));
+      s1Errs.push(Math.max(sumS1, 1e-16));
+      if (n < 11) {
+        for (let i = 0; i < len; i++) fn[i] = fOdd(fn[i]);
+      }
+    }
+
+    const ax2 = new PlotAxes(ctx, RIGHT_RECT, {
+      xMin: -0.3, xMax: 11.3, yMin: 5e-17, yMax: 1e2,
+      yScale: "log",
+      xTicks: [0, 2, 4, 6, 8, 10],
+      yTicks: [1e-16, 1e-12, 1e-8, 1e-4, 1, 1e2],
+      title: `(b) Stage k = 3 Defect Convergence (rank Π_def = ${rankDef})`,
+      xLabel: "Feedback iteration n",
+      yLabel: "Convergence error (log scale)",
+    });
+    ax2.drawFrame();
+    ax2.plotLine(ns, opErrs, { color: COLORS.blue, marker: "o", markerSize: 3.6, lineWidth: 1.7 });
+    ax2.plotLine(ns, s1Errs, { color: COLORS.red, marker: "s", markerSize: 3.6, lineWidth: 1.7 });
+    ax2.hLine(2.22e-16, "#333333", [2, 3], 1.1);
+    ax2.drawLegend([
+      { label: "‖F_n − F_{∞,τ}‖_op", color: COLORS.blue, marker: "o" },
+      { label: "‖(I − F_n²) − Π_def‖_{𝒮₁}", color: COLORS.red, marker: "s" },
+      { label: "IEEE 754 float64 floor", color: "#333333", dash: [2, 3], lineWidth: 1.1 },
+    ], "lower left", { fontSize: 9.5 });
+
+    // Inset: Commutator rank compression [F_n, e_2 x M]
+    const insetRect = {
+      x: RIGHT_RECT.x + RIGHT_RECT.w * 0.52,
+      y: RIGHT_RECT.y + RIGHT_RECT.h * 0.08,
+      w: RIGHT_RECT.w * 0.44,
+      h: RIGHT_RECT.h * 0.43,
+    };
+    const axIn = new PlotAxes(ctx, insetRect, {
+      xMin: -0.6, xMax: 4.6, yMin: 40, yMax: 12000,
+      yScale: "log",
+      xTicks: [0, 1, 2, 3, 4],
+      xTickLabels: ["0", "1", "2", "5", "∞"],
+      yTicks: [100, 1000, 10000],
+      title: "rank [F_n, e₂ ⊗ M]",
+      fontSize: 8.5,
+      titleSize: 10,
+      isInset: true,
+    });
+    axIn.drawFrame();
+
+    const ranks = [4770, 2792, 1592, 232, 102];
+    axIn.clip(c => {
+      c.font = `8.5px ${SERIF}`;
+      c.textAlign = "center";
+      c.textBaseline = "bottom";
+      ranks.forEach((rk, i) => {
+        const pxL = axIn.mapX(i - 0.34);
+        const pxR = axIn.mapX(i + 0.34);
+        const pyTop = axIn.mapY(rk);
+        const pyBot = axIn.mapY(40);
+        c.fillStyle = COLORS.green;
+        c.fillRect(pxL, pyTop, pxR - pxL, pyBot - pyTop);
+        c.strokeStyle = "#222222";
+        c.lineWidth = 0.6;
+        c.strokeRect(pxL, pyTop, pxR - pxL, pyBot - pyTop);
+        c.fillStyle = "#1e293b";
+        c.fillText(String(rk), (pxL + pxR) / 2, pyTop - 2);
+      });
+    });
+  }
+
+  // --- FIGURE 5: BCH Entry (Live 30x30!), Rigidity Inset, & Confining Potential ---
+  function renderFigure5() {
+    const ctx = setupCanvas("canvas-fig5");
+
+    // Live 30x30 BCH residual computation at k = 3
+    const { mat: c2, nk } = buildPrimeChannel(3, 2);
+    const { mat: c3 } = buildPrimeChannel(3, 3);
+    const alphas = [];
+    const residuals = [];
+    for (let i = 0; i < 18; i++) {
+      const a = Math.pow(10, -2.2 + (1.5 * i) / 17);
+      alphas.push(a);
+      const eHalf = channelExpClosedForm(c2, nk, 0.5 * a);
+      const eMid = channelExpClosedForm(c3, nk, a);
+      const prod = matMul(matMul(eHalf, eMid, nk), eHalf, nk);
+      const exact = omegaGMatrix(prod, nk);
+      const approx = bchFourthOrderApprox(c2, c3, nk, a);
+      const diff = new Float64Array(nk * nk);
+      for (let j = 0; j < nk * nk; j++) diff[j] = exact[j] - approx[j];
+      const { values } = symmetricEigh(diff, nk, false);
+      let maxAbs = 0.0;
+      for (let j = 0; j < nk; j++) {
+        const av = Math.abs(values[j]);
+        if (av > maxAbs) maxAbs = av;
+      }
+      residuals.push(maxAbs);
+    }
+
+    const mid = 9;
+    const refLine = alphas.map(a => residuals[mid] * Math.pow(a / alphas[mid], 5));
+
+    const ax1 = new PlotAxes(ctx, LEFT_RECT, {
+      xMin: Math.pow(10, -2.3), xMax: Math.pow(10, -0.6),
+      yMin: 1e-13, yMax: 1e-3,
+      xScale: "log", yScale: "log",
+      xTicks: [1e-2, 1e-1],
+      yTicks: [1e-13, 1e-11, 1e-9, 1e-7, 1e-5, 1e-3],
+      title: "(a) Fourth-Order Symmetric BCH Commutator Entry",
+      xLabel: "Coupling amplitude α",
+      yLabel: "‖Ω̂_G(e^{αC̃₂/2} e^{αC̃₃} e^{αC̃₂/2}) − BCH₄(α)‖₂",
+    });
+    ax1.drawFrame();
+    ax1.plotLine(alphas, residuals, { color: COLORS.blue, marker: "o", markerSize: 3.4, lineWidth: 1.7 });
+    ax1.plotLine(alphas, refLine, { color: COLORS.red, dash: [6, 4], lineWidth: 1.6 });
+    ax1.drawLegend([
+      { label: "Measured BCH residual (k = 3)", color: COLORS.blue, marker: "o" },
+      { label: "Reference slope O(α⁵)", color: COLORS.red, dash: [6, 4] },
+    ], "upper left", { fontSize: 9.5 });
+
+    // Inset: Exact Table 4 bulk spacing ratios <r>_bulk on V_{chi_0}
+    const insetRect = {
+      x: LEFT_RECT.x + LEFT_RECT.w * 0.48,
+      y: LEFT_RECT.y + LEFT_RECT.h * 0.46,
+      w: LEFT_RECT.w * 0.48,
+      h: LEFT_RECT.h * 0.42,
+    };
+    const axIn = new PlotAxes(ctx, insetRect, {
+      xMin: -0.55, xMax: 2.55, yMin: 0.32, yMax: 0.58,
+      xTicks: [0, 1, 2],
+      xTickLabels: ["k=8", "k=9", "k=10"],
+      yTicks: [0.35, 0.45, 0.55],
+      title: "Bulk ⟨r⟩ on V_χ₀",
+      fontSize: 8.5,
+      titleSize: 10,
+      isInset: true,
+    });
+    axIn.drawFrame();
+
+    const rLog = [0.4374, 0.4313, 0.4531];
+    const rOm = [0.4720, 0.4169, 0.4383];
+    axIn.clip(c => {
+      for (let i = 0; i < 3; i++) {
+        // log A_sym
+        let xL = axIn.mapX(i - 0.33), xR = axIn.mapX(i - 0.01);
+        c.fillStyle = COLORS.blue;
+        c.fillRect(xL, axIn.mapY(rLog[i]), xR - xL, axIn.mapY(0.32) - axIn.mapY(rLog[i]));
+        // Omega_G(A_sym)
+        xL = axIn.mapX(i + 0.01); xR = axIn.mapX(i + 0.33);
+        c.fillStyle = COLORS.orange;
+        c.fillRect(xL, axIn.mapY(rOm[i]), xR - xL, axIn.mapY(0.32) - axIn.mapY(rOm[i]));
+      }
+      c.font = `8px ${SERIF}`;
+      c.textAlign = "right";
+      c.fillStyle = "#555555";
+      c.fillText("Poisson", axIn.mapX(2.48), axIn.mapY(0.392));
+      c.fillStyle = COLORS.red;
+      c.fillText("GOE", axIn.mapX(2.48), axIn.mapY(0.538));
+    });
+    axIn.hLine(0.3863, "#555555", [2, 2], 1.0);
+    axIn.hLine(0.5307, COLORS.red, [4, 3], 1.0);
+    axIn.drawLegend([
+      { label: "log A_sym", color: COLORS.blue, type: "box" },
+      { label: "Ω̂_G(A_sym)", color: COLORS.orange, type: "box" },
+    ], "lower left", { fontSize: 7.8, padX: 5, padY: 3 });
+
+    // Panel (b): Confining potential V(y) & Prime Bumps on R
+    const ax2 = new PlotAxes(ctx, RIGHT_RECT, {
+      xMin: -2.1, xMax: 3.8, yMin: -0.1, yMax: 5.2,
+      xTicks: [-2, -1, 0, 1, 2, 3],
+      yTicks: [0, 1, 2, 3, 4, 5],
+      title: "(b) Scope Boundary: Confining Potential & Prime Bumps on ℝ",
+      xLabel: "Logarithmic dilation coordinate y = ln x",
+      yLabel: "Potential V(y) / Bump envelope f_p(y)",
+    });
+    ax2.drawFrame();
+
+    const NY = 700;
+    const ys = new Float64Array(NY);
+    const vy = new Float64Array(NY);
+    const rampX = [], rampY = [];
+    for (let i = 0; i < NY; i++) {
+      const y = -2.1 + (5.9 * i) / (NY - 1);
+      ys[i] = y;
+      vy[i] = y * (1.0 - Math.exp(-y));
+      if (y > 0) { rampX.push(y); rampY.push(y); }
+    }
+
+    ax2.plotLine(rampX, rampY, { color: COLORS.gray, dash: [2, 3], lineWidth: 1.1 });
+    ax2.plotLine(ys, vy, { color: COLORS.charcoal, lineWidth: 2.2 });
+
+    const primeDefs = [
+      { p: 2, color: COLORS.blue },
+      { p: 3, color: COLORS.green },
+      { p: 5, color: COLORS.orange },
+      { p: 7, color: COLORS.red },
+    ];
+    const leg2 = [
+      { label: "V(y) = y(1 − e⁻ʸ)", color: COLORS.charcoal, lineWidth: 2.2 },
+      { label: "Asymptotic ramp y (y → +∞)", color: COLORS.gray, dash: [2, 3], lineWidth: 1.1 },
+    ];
+    for (const { p, color } of primeDefs) {
+      const lp = Math.log(p);
+      const fp = new Float64Array(NY);
+      for (let i = 0; i < NY; i++) fp[i] = fPos(Math.exp(ys[i] - lp));
+      ax2.fillBetween(ys, 0, fp, color, 0.08);
+      ax2.plotLine(ys, fp, { color, lineWidth: 1.4, alpha: 0.9 });
+      leg2.push({ label: `f_${p}(y) at ln ${p} ≈ ${lp.toFixed(2)}`, color, lineWidth: 1.4 });
+    }
+    ax2.drawLegend(leg2, "upper right", { fontSize: 9.0 });
+  }
+
+  // =========================================================================
+  // 6. ORCHESTRATION, TABS & 300-DPI PNG EXPORT
+  // =========================================================================
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+
+  function downloadCanvasPNG(canvasId, filename) {
+    const canvas = document.getElementById(canvasId);
+    const link = document.createElement("a");
+    link.download = filename;
+    link.href = canvas.toDataURL("image/png");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function initUI() {
+    // Quick-jump filter tabs
+    const tabs = document.querySelectorAll(".tab-btn");
+    const cards = document.querySelectorAll(".figure-card");
+    tabs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        tabs.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? "tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white transition cursor-pointer whitespace-nowrap"
+            : "tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer whitespace-nowrap";
+        });
+        cards.forEach(card => {
+          if (target === "all" || card.id === `card-${target}`) {
+            card.classList.remove("hidden");
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // Individual download buttons
+    document.querySelectorAll(".dl-single-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const fig = btn.dataset.download;
+        const fname = btn.dataset.filename;
+        downloadCanvasPNG(`canvas-${fig}`, fname);
+        showToast(`Exported ${fname} (3420×1350 px, 300 DPI)`);
+      });
+    });
+
+    // Download All PNGs button (staggered slightly so browsers allow all 5 downloads)
+    document.getElementById("btn-download-all").addEventListener("click", () => {
+      const list = [
+        ["canvas-fig1", "fig1_fiber_bandpass_gating.png"],
+        ["canvas-fig2", "fig2_super_gaussian_lift.png"],
+        ["canvas-fig3", "fig3_spectral_counting.png"],
+        ["canvas-fig4", "fig4_fredholm_compression.png"],
+        ["canvas-fig5", "fig5_bch_rigidity_confining_boundary.png"],
+      ];
+      list.forEach(([cid, fname], idx) => {
+        setTimeout(() => downloadCanvasPNG(cid, fname), idx * 220);
+      });
+      showToast("Downloading all 5 publication PNGs (300 DPI)…");
+    });
+  }
+
+  function runAll() {
+    const t0 = performance.now();
+    try {
+      // Precompute live hybrid eigenvalues for k = 2, 3, 4 (m in [-150..150])
+      const hybridCache = {};
+      const eps0 = 0.35;
+      const mMax = 150;
+      for (const k of [2, 3, 4]) {
+        const { mat, nk } = buildTHerm(k);
+        const { values: mu } = symmetricEigh(mat, nk, false);
+        const lk = Math.log(nk);
+        const total = (2 * mMax + 1) * nk;
+        const lams = new Float64Array(total);
+        let ptr = 0;
+        for (let m = -mMax; m <= mMax; m++) {
+          const base = (2.0 * Math.PI * m) / lk;
+          for (let a = 0; a < nk; a++) {
+            lams[ptr++] = base + eps0 * mu[a];
+          }
+        }
+        hybridCache[k] = lams;
+      }
+
+      renderFigure1();
+      renderFigure2();
+      renderFigure3(hybridCache);
+      renderFigure4(hybridCache);
+      renderFigure5();
+
+      const dt = Math.round(performance.now() - t0);
+      const statusEl = document.getElementById("compute-status");
+      statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200";
+      statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Live spectra computed (${dt} ms)`;
+    } catch (err) {
+      const statusEl = document.getElementById("compute-status");
+      statusEl.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200";
+      statusEl.textContent = `Compute error: ${err.message}`;
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    initUI();
+    // Yield one frame so the header paints before live 210x210 eigensolving
+    requestAnimationFrame(() => setTimeout(runAll, 30));
+  });
+})();
+</script>
+</body>
+</html>
