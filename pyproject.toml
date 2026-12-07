@@ -25,7 +25,7 @@ plots = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["scr"]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
