@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "primorial-feedback-bridge"
-version = "0.1.0"
-description = "Reference implementation and numerical verification suite for the Primorial–Feedback Bridge."
+version = "1.1.0"
+description = "Reference implementation, numerical verification suite, and 5-figure generator for the Primorial–Feedback Bridge (Manuscript v2.0)."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "PolyForm-Noncommercial-1.0.0" }
 authors = [
     { name = "Benjamin Edward Gray", email = "graybenjamin217@gmail.com" }
 ]
@@ -19,6 +19,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=7.4",
+]
+plots = [
+    "matplotlib>=3.8",
 ]
 
 [tool.setuptools.packages.find]
